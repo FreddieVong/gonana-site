@@ -72,7 +72,7 @@ def text_night_div(date, names, start_time):
     if names:
         return (
             f'<div class="night" data-date="{date}" data-names="{names}">'
-            f'<p class="soon"><b class="acts">{names}</b><span>{label}</span><small>Poster to follow</small></p></div>'
+            f'<p class="soon"><b class="acts">{names}</b><span>{label}</span></p></div>'
         )
     return f'<div class="night" data-date="{date}" data-names=""><p class="soon">Live music nightly, {clock(hh, mm)} onwards</p></div>'
 

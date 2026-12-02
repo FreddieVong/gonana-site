@@ -153,6 +153,8 @@ h2{font-size:clamp(28px,7.5vw,40px);line-height:1.08;letter-spacing:-.03em;font-
 
 /* footer + phone booking bar */
 footer{margin-top:56px;border-top:1px solid var(--line);color:var(--ink-3);font-size:14px}
+footer .legal{color:var(--ink);font-size:15px;font-weight:600}
+.find .operated{margin-top:16px;font-size:15.5px;color:var(--ink);font-weight:600}
 footer .wrap{padding-block:24px calc(100px + env(safe-area-inset-bottom));display:grid;gap:6px}
 footer a{color:var(--teal-text);font-weight:600;display:inline-block;padding-block:12px;margin-block:-12px}
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px max(var(--gutter),env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(var(--gutter),env(safe-area-inset-left));background:rgba(255,255,255,.96);border-top:1px solid var(--line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transform:translateY(110%);transition:transform .25s ease}
@@ -234,6 +236,7 @@ h2.sec-label{line-height:1.5;letter-spacing:0;margin-top:0}
     "@type": "BarOrPub",
     "@id": "https://gonana.my/#venue",
     "name": "nana 研酒所",
+    "legalName": "NANA SOCIAL SDN. BHD.",
     "alternateName": ["研酒所", "nana", "nana SS13"],
     "description": "Fusion food and a live band every night in SS13, Subang Jaya. Dinner from 5pm, live music from 9pm, open daily until 2am. Happy hour before 8:30pm. Under-18 guests must leave by 8:30pm; strictly 18+ after.",
     "url": "https://gonana.my/",
@@ -245,7 +248,7 @@ h2.sec-label{line-height:1.5;letter-spacing:0;margin-top:0}
     "telephone": "+60128974221",
     "currenciesAccepted": "MYR",
     "priceRange": "RM10–RM60 (food)",
-    "servesCuisine": ["Fusion", "Japanese", "Western"],
+    "servesCuisine": ["Fusion", "Western"],
     "smokingAllowed": false,
     "acceptsReservations": "https://wa.me/60128974221",
     "amenityFeature": [
@@ -515,12 +518,12 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
               if (n.names) { big.className = "acts"; big.textContent = n.names; }
               else big.textContent = zh() ? "现场乐队" : "Live band";
               at.textContent = (n.date === week.today ? (zh() ? "今晚 · " : "Tonight · ") : date(n.date) + " · ") + clock(n.startTime);
-              // Names but no poster: show the acts. No names: "coming soon" if another night has a poster, else the plain nightly line.
-              var anyPoster = nights.some(function (x) { return x.posterUrl; });
-              if (n.names) note.textContent = zh() ? "海报稍后公布" : "Poster to follow";
-              else note.textContent = anyPoster ? (zh() ? "歌手即将公布" : "Singers coming soon")
-                : (zh() ? "每晚现场音乐，" + clock(CFG.start) + "至" + clock(CFG.end) : "Live music nightly, " + clock(CFG.start) + " to " + clock(CFG.end));
-              soon.appendChild(big); soon.appendChild(at); soon.appendChild(note);
+              // Names but no poster: show the acts. No names: the plain nightly line.
+              soon.appendChild(big); soon.appendChild(at);
+              if (!n.names) {
+                note.textContent = zh() ? "每晚现场音乐，" + clock(CFG.start) + "至" + clock(CFG.end) : "Live music nightly, " + clock(CFG.start) + " to " + clock(CFG.end);
+                soon.appendChild(note);
+              }
               panel.appendChild(soon);
             }
             strip.appendChild(panel);
@@ -876,6 +879,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
             <li><span class="k"><span class="i-en">Parking</span><span class="i-zh" lang="zh">停车</span></span><span><span class="i-en">Plenty of spaces, inside and outside the venue.</span><span class="i-zh" lang="zh">店内外都有大量停车位。</span></span></li>
             <li><span class="k"><span class="i-en">Good to know</span><span class="i-zh" lang="zh">须知</span></span><span><span class="i-en">Under-18s until 8:30pm. Non-halal. No cigarettes indoors. Spirits kept 60 days.</span><span class="i-zh" lang="zh">晚上8点半后只限18岁以上。非清真。室内禁烟。烈酒可寄存60天。</span></span></li>
           </ul>
+          <p class="operated"><span class="i-en">Operated by NANA SOCIAL SDN. BHD. (202501029913)</span><span class="i-zh" lang="zh">由 NANA SOCIAL SDN. BHD. (202501029913) 经营</span></p>
         </section>
         <div class="reel-desk" id="reel-desk"></div>
       </div>
@@ -886,7 +890,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <div class="wrap">
       <p>nana 研酒所 · <a href="https://instagram.com/nana.ss13" target="_blank" rel="noopener">@nana.ss13</a> · <a href="https://www.facebook.com/profile.php?id=61580714355345" target="_blank" rel="noopener">Facebook</a> · <a href="https://play.gonana.my/?from=site" data-play><span class="i-en">Join Nana Play free</span><span class="i-zh" lang="zh">免费加入 Nana Play</span></a></p>
       <nav id="seo-links" class="fl" aria-label="More pages"><p><b><span class="i-en">Plan a night</span><span class="i-zh" lang="zh">安排一晚</span></b><a href="/birthday-venue-subang/"><span class="i-en">Birthday</span><span class="i-zh" lang="zh">生日</span></a><a href="/group-party-subang/"><span class="i-en">Company dinners</span><span class="i-zh" lang="zh">公司聚餐</span></a><a class="i-en" href="/events/">Private events</a><a class="i-zh" lang="zh" href="/zh/events/">包场</a><a href="/date-night-subang/"><span class="i-en">Date night</span><span class="i-zh" lang="zh">约会</span></a><a href="/happy-hour-subang/"><span class="i-en">Happy hour</span><span class="i-zh" lang="zh">Happy hour</span></a><a href="/late-night-food-subang/"><span class="i-en">Late-night food</span><span class="i-zh" lang="zh">深夜食堂</span></a></p><p><b><span class="i-en">More</span><span class="i-zh" lang="zh">更多</span></b><a href="/live-band-bar-subang/">Live band bar Subang</a><a href="/bar-near-sunway/">Near Sunway &amp; SS15</a><a href="/zh/shuangwei-jiuba/">双威附近酒吧</a><a href="/zh/subang-xiaoye/">梳邦宵夜</a><a href="/zh/">中文</a><a href="/faq/">FAQ</a></p></nav>
-      <p>NANA SOCIAL SDN. BHD. (202501029913) · No 2, Jln SS 13/3A, 47500 Subang Jaya, Selangor</p>
+      <p class="legal">NANA SOCIAL SDN. BHD. (202501029913) · No 2, Jln SS 13/3A, 47500 Subang Jaya, Selangor · <a href="tel:+60128974221">+60 12-897 4221</a></p>
     </div>
 </footer>
 

@@ -12,7 +12,10 @@ no posters for this week and the page still shows a past week, the page gets 7 p
 ("Live music nightly, <start> to <end>") and no events, so no stale week is ever left on the site.
 If a checked-in override exists for this week (tools/lineup-overrides/YYYY-MM-DD.json, the Monday),
 that override is used instead of the plain nights, so a week can still go live when the app has no
-gigs yet. If the app does return posters for the week, the app wins and the override is ignored.
+gigs yet. A night in that file may omit "stem"; that night goes up with the artist names and no
+poster image (the site's usual no-poster card). Do not invent poster images. If the app does return posters for the week, the app wins, except a night in the
+override that omits "stem" stays a names-only card: no poster is invented, and an app
+poster for that night is not used.
 """
 import argparse, re, json, io, datetime, pathlib, shutil, subprocess, urllib.request, sys
 from PIL import Image
@@ -61,6 +64,19 @@ def night_div(date, names, stem, width, height):
     )
 
 
+def text_night_div(date, names, start_time):
+    d = datetime.date.fromisoformat(date)
+    names = (names or "").replace("&", "&amp;").replace("<", "&lt;").replace('"', "&quot;")
+    hh, mm = (start_time or "21:00").split(":")[:2]
+    label = f"{WDN[d.weekday()]} {d.day} {MON[d.month-1]} · {clock(hh, mm)}"
+    if names:
+        return (
+            f'<div class="night" data-date="{date}" data-names="{names}">'
+            f'<p class="soon"><b class="acts">{names}</b><span>{label}</span></p></div>'
+        )
+    return f'<div class="night" data-date="{date}" data-names=""><p class="soon">Live music nightly, {clock(hh, mm)} onwards</p></div>'
+
+
 def save_from_image(im, dest_dir, stem):
     keep = set()
     for w in POSTER_SIZES:
@@ -96,14 +112,19 @@ def load_override(monday):
     nights = []
     for n in data.get("nights") or []:
         date = n.get("date")
-        stem = n.get("stem") or (stem_for(datetime.date.fromisoformat(date)) if date else None)
-        if not date or not stem:
-            sys.exit(f"override {path.name} has a night missing date or stem")
-        for w in POSTER_SIZES:
-            for ext in ("webp", "jpg"):
-                if not (img_dir / f"{stem}-{w}.{ext}").is_file():
-                    sys.exit(f"override {path.name} is missing {img_dir / f'{stem}-{w}.{ext}'}")
-        nights.append({"date": date, "names": n.get("names") or "", "startTime": n.get("startTime") or "21:00", "stem": stem, "img_dir": img_dir})
+        if not date:
+            sys.exit(f"override {path.name} has a night missing date")
+        stem = n.get("stem") or None
+        start = n.get("startTime") or "21:00"
+        names = n.get("names") or ""
+        if stem:
+            for w in POSTER_SIZES:
+                for ext in ("webp", "jpg"):
+                    if not (img_dir / f"{stem}-{w}.{ext}").is_file():
+                        sys.exit(f"override {path.name} is missing {img_dir / f'{stem}-{w}.{ext}'}")
+            nights.append({"date": date, "names": names, "startTime": start, "stem": stem, "img_dir": img_dir})
+        else:
+            nights.append({"date": date, "names": names, "startTime": start, "stem": None, "img_dir": None})
     if not nights:
         sys.exit(f"override {path.name} has no nights")
     return nights
@@ -132,30 +153,47 @@ night_today = (now + datetime.timedelta(hours=8 - 6)).date()
 monday = night_today - datetime.timedelta(days=night_today.weekday())
 this_week = {(monday + datetime.timedelta(days=k)).isoformat() for k in range(7)}
 app_nights = [n for n in week.get("nights", []) if n.get("date") in this_week and n.get("posterUrl") and not n.get("privateEvent")]
+app_by_date = {n["date"]: n for n in app_nights}
+override = load_override(monday)
+ov_by_date = {n["date"]: n for n in (override or [])}
 
 out = out_root / "assets/lineup"
 out.mkdir(parents=True, exist_ok=True)
 divs, keep, source = [], set(), None
+used_app = used_ov = False
 
-if app_nights:
-    source = "app"
-    for n in app_nights:
-        d = datetime.date.fromisoformat(n["date"])
+for k in range(7):
+    date = (monday + datetime.timedelta(days=k)).isoformat()
+    ov = ov_by_date.get(date)
+    app = app_by_date.get(date)
+    # A night with no stem in the override stays names-only, even if the app has a poster.
+    if ov and not ov.get("stem"):
+        divs.append(text_night_div(date, ov["names"], ov.get("startTime") or "21:00"))
+        used_ov = True
+        continue
+    # Prefer the checked-in posters when they exist. The app fills any other night.
+    if ov and ov.get("stem"):
+        files, width, height = copy_override_images(ov["img_dir"], out, ov["stem"])
+        keep |= files
+        divs.append(night_div(date, ov["names"], ov["stem"], width, height))
+        used_ov = True
+        continue
+    if app:
+        d = datetime.date.fromisoformat(date)
         stem = stem_for(d)
-        im = Image.open(io.BytesIO(get(n["posterUrl"]))).convert("RGB")
+        im = Image.open(io.BytesIO(get(app["posterUrl"]))).convert("RGB")
         files, width, height = save_from_image(im, out, stem)
         keep |= files
-        divs.append(night_div(n["date"], n.get("names") or "", stem, width, height))
-else:
-    override = load_override(monday)
-    if override:
+        divs.append(night_div(date, app.get("names") or "", stem, width, height))
+        used_app = True
+
+if divs:
+    if used_app and used_ov:
+        source = f"app + override {monday.isoformat()}"
+    elif used_app:
+        source = "app"
+    else:
         source = f"override {monday.isoformat()}"
-        for n in override:
-            if n["date"] not in this_week:
-                continue
-            files, width, height = copy_override_images(n["img_dir"], out, n["stem"])
-            keep |= files
-            divs.append(night_div(n["date"], n["names"], n["stem"], width, height))
 
 if not divs:
     shown = re.findall(r'<div class="night" data-date="([\d-]+)"', h)

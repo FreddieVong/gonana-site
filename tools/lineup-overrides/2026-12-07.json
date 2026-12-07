@@ -1,0 +1,47 @@
+{
+  "weekStart": "2026-12-07",
+  "nights": [
+    {
+      "date": "2026-12-07",
+      "names": "Alex · Yi Ning",
+      "startTime": "21:00",
+      "stem": "mon-7dec"
+    },
+    {
+      "date": "2026-12-08",
+      "names": "Daphne · Rice",
+      "startTime": "21:00",
+      "stem": "tue-8dec"
+    },
+    {
+      "date": "2026-12-09",
+      "names": "Zhi Ting · Raiden",
+      "startTime": "21:00",
+      "stem": "wed-9dec"
+    },
+    {
+      "date": "2026-12-10",
+      "names": "Skipper · Jason",
+      "startTime": "21:00",
+      "stem": "thu-10dec"
+    },
+    {
+      "date": "2026-12-11",
+      "names": "Zax · Crystal · Alphi",
+      "startTime": "21:00",
+      "stem": "fri-11dec"
+    },
+    {
+      "date": "2026-12-12",
+      "names": "Sean · Eugene · Danson",
+      "startTime": "21:00",
+      "stem": "sat-12dec"
+    },
+    {
+      "date": "2026-12-13",
+      "names": "Celine · Yi Fen",
+      "startTime": "21:00",
+      "stem": "sun-13dec"
+    }
+  ]
+}

@@ -68,6 +68,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 // Tonight's singers, from the app; the booking bar on phones.
 (function(){
   var zh=/^zh/.test(document.documentElement.lang),card=document.getElementById("tn"),WD=["sun","mon","tue","wed","thu","fri","sat"],MO=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
+  // Closed for Chinese New Year, Fri 5 to Sun 7 Feb 2027 (a night runs until 6am KL time).
+  var ny=new Date(Date.now()+72e5).toISOString().slice(0,10);
+  if(card&&ny>="2027-02-05"&&ny<"2027-02-08"){document.getElementById("tn-when").textContent=zh?"今晚":"Tonight";document.getElementById("tn-names").textContent=zh?"新年休息，2月8日（初三）见！":"Closed for New Year. Back on Mon 8 Feb.";card=null;}
   if(card&&window.fetch)fetch("https://play.gonana.my/api/lineup/this-week").then(function(r){return r.ok?r.json():null;}).then(function(w){
     var n=w&&w.nights&&w.nights.filter(function(x){return x.date===w.today;})[0];
     if(n&&n.privateEvent){document.getElementById("tn-when").textContent=zh?"今晚":"Tonight";document.getElementById("tn-names").textContent=zh?"包场，不对外开放":"Closed for a private event";return;}if(!n||!n.names)return;

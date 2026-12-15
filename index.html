@@ -353,6 +353,7 @@ html.xm .xmas-bar{background:#fff;box-shadow:inset 0 0 0 2px var(--xr)}
   <a class="skip" href="#main"><span class="i-en">Skip to content</span><span class="i-zh" lang="zh">跳到内容</span></a>
   <section class="xm-band" aria-label="Season's greetings"><div class="xm-lights"></div><div class="xm-snow" aria-hidden="true"></div><p class="xm-hi"><span class="i-en" data-xm="hi-en">Merry Christmas &amp;<br>Happy New Year</span><span class="i-zh" lang="zh" data-xm="hi-zh">圣诞快乐<br>新年快乐</span></p><a class="xm-cd i-en" href="/christmas-new-year/" hidden><b data-xm="n"></b><span data-xm="cd-en">days to New Year's Eve</span></a><a class="xm-cd i-zh" lang="zh" href="/zh/shengdan-kuanian/" hidden><b data-xm="n"></b><span data-xm="cd-zh">天后就是跨年夜</span></a><svg class="xm-drift" viewBox="0 0 390 28" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 17Q25 3 55 13T115 11T180 15T245 9T310 14T390 8V28H0Z" fill="#fff"/></svg></section>
 
+  <div id="ny" hidden></div><script>/* Chinese New Year 2027 look: 20 Jan to 21 Feb 2027, 6am KL time, then off by itself. Preview: ?look=cny */(function(){var n=Date.now(),p=/[?&]look=cny\b/.test(location.search),r=document.documentElement,d=document.getElementById("ny"),s;if(!p&&(n<Date.parse("2027-01-20T06:00:00+08:00")||n>=Date.parse("2027-02-21T06:00:00+08:00")))return;if(p){r.classList.remove("xm");r.setAttribute("data-look","cny")}r.classList.add("cny");d.hidden=false;d.style.minHeight=innerWidth<760?(r.classList.contains("zh")?"244px":"272px"):"300px";s=document.createElement("script");s.src="/assets/holiday/cny-2027.js";document.head.appendChild(s)})()</script>
   <div class="wrap">
     <header class="top">
       <a class="brand" href="./"><img class="mark" src="assets/img/logo-300.webp" width="52" height="38" alt="nana"><picture><source type="image/webp" srcset="assets/img/wordmark-480.webp"><img class="wm" src="assets/img/wordmark-480.png" width="49" height="30" alt="研酒所"></picture></a>
@@ -415,6 +416,9 @@ html.xm .xmas-bar{background:#fff;box-shadow:inset 0 0 0 2px var(--xr)}
         };
         // Break after the dot, never before.
         var names = function (s) { return s.replace(/ · /g, " · "); };
+        // Closed for Chinese New Year (both the line-up and the "Open now" line say so). Safe to empty after 8 Feb 2027.
+        var REST = ["2027-02-05", "2027-02-06", "2027-02-07"];
+        var resting = function (iso) { return REST.indexOf(iso) > -1; };
         var state = { today: "", nights: [], tabs: [], sel: -1 }, shown = null;
         var label = function (iso) {
           if (iso === state.today) return zh() ? "今晚" : "Tonight";
@@ -442,7 +446,7 @@ html.xm .xmas-bar{background:#fff;box-shadow:inset 0 0 0 2px var(--xr)}
           var n = state.nights[i];
           when.textContent = label(n.date) + (n.privateEvent ? "" : " · " + clock(n.startTime));
           when.className = n.date === state.today ? "is-today" : "";
-          head.textContent = n.privateEvent ? (zh() ? "包场，不对外开放" : "Closed for a private event") : n.names ? names(n.names) : zh() ? "现场乐队" : "Live band";
+          head.textContent = resting(n.date) ? (zh() ? "新年休息" : "Closed for New Year") : n.privateEvent ? (zh() ? "包场，不对外开放" : "Closed for a private event") : n.names ? names(n.names) : zh() ? "现场乐队" : "Live band";
           setBook(n.date >= state.today ? openFrom(i) : null);
           if (share) share.hidden = n.date < state.today || !!n.privateEvent;
         }
@@ -505,6 +509,7 @@ html.xm .xmas-bar{background:#fff;box-shadow:inset 0 0 0 2px var(--xr)}
             nights = [0, 1, 2, 3, 4, 5, 6].map(function (k) { return { date: addDay(mon, k), names: "", startTime: null, posterUrl: null }; });
             state.nights = nights;
           }
+          nights.forEach(function (n) { if (resting(n.date)) { n.privateEvent = true; n.names = ""; n.posterUrl = null; } });
           sec.classList.remove("week-off");
           var dates = nights.map(function (n) { return n.date; });
           var start = dates.indexOf(week.today);
@@ -524,6 +529,11 @@ html.xm .xmas-bar{background:#fff;box-shadow:inset 0 0 0 2px var(--xr)}
               sb.textContent = zh() ? "包场" : "Private event";
               sat.textContent = (n.date === week.today ? (zh() ? "今晚" : "Tonight") : date(n.date)) + (zh() ? " · 不对外开放" : " · closed to the public");
               snote.textContent = zh() ? "可以订其他晚上。" : "Book another night.";
+              if (resting(n.date)) {
+                sb.textContent = zh() ? "新年休息" : "New Year break";
+                sat.textContent = (n.date === week.today ? (zh() ? "今晚" : "Tonight") : date(n.date)) + (zh() ? " · 休息" : " · closed");
+                snote.textContent = zh() ? "2月8日（初三）见！" : "Back on Mon 8 Feb.";
+              }
               shut.appendChild(sb); shut.appendChild(sat); shut.appendChild(snote);
               panel.appendChild(shut);
             } else if (n.posterUrl) {
@@ -586,9 +596,11 @@ html.xm .xmas-bar{background:#fff;box-shadow:inset 0 0 0 2px var(--xr)}
           var b = document.createElement("b");
           b.className = open ? "open" : "";
           b.textContent = open ? (zh() ? "营业中" : "Open now") : (zh() ? clock(CFG.open) + "开门" : "Opens " + clock(CFG.open));
+          var rest = resting(new Date(Date.now() + 2 * 36e5).toISOString().slice(0, 10)); // the night runs until 6am
+          if (rest) { b.className = ""; b.textContent = zh() ? "新年休息" : "Closed for New Year"; }
           where.textContent = "";
           where.appendChild(b);
-          where.appendChild(document.createTextNode(zh() ? " · " + CFG.whatZh + clock(CFG.start) + " · " + CFG.shortZh : " · " + CFG.what + " " + clock(CFG.start) + " · " + CFG.short));
+          where.appendChild(document.createTextNode(rest ? (zh() ? " · 2月8日（初三）见" : " · back on Mon 8 Feb") : zh() ? " · " + CFG.whatZh + clock(CFG.start) + " · " + CFG.shortZh : " · " + CFG.what + " " + clock(CFG.start) + " · " + CFG.short));
         }
 
         // Send the night shown to friends: the phone's share sheet, or WhatsApp where there is none.

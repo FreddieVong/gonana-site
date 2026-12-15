@@ -16,7 +16,7 @@ for m in re.finditer(r'<div class="night" data-date="([\d-]+)" data-names="([^"]
         continue
     nxt = (datetime.date.fromisoformat(d) + datetime.timedelta(days=1)).isoformat()
     item = {"@type": "MusicEvent", "name": "Live music: " + " · ".join(who),
-      "description": ", ".join(who) + " live at nana 研酒所, SS13 Subang Jaya. Live music 9pm–12:15am. 18+ from 8:30pm.",
+      "description": ", ".join(who) + " live at nana 研酒所, SS13 Subang Jaya. Live music 9pm–12:15am. Strictly 18+.",
       "startDate": d + "T21:00:00+08:00", "endDate": nxt + "T00:15:00+08:00",
       "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
       "isAccessibleForFree": True,

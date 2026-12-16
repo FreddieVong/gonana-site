@@ -34,10 +34,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <title>Bar in Subang Jaya with a Live Band Every Night · nana 研酒所 SS13</title>
   <link rel="preconnect" href="https://play.gonana.my" crossorigin>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <style>
 /* Same as Nana Play: the top is the app's Tonight (day row, swipeable posters, who's on),
    then the menu pages, happy hour and where to find us. White paper, ink headings,
@@ -47,8 +44,8 @@
 :root{--paper:#fff;--mist:#f6f8f7;--ink:#172923;--ink-2:#56675f;--ink-3:#64756f;--teal:#3aafa9;--teal-text:#1c736f;--forest:#14453d;--forest-deep:#0f3630;--line:#e7ece9;--line-strong:#d6deda;--r-sm:10px;--r-md:14px;--gutter:20px}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font-family:"Instrument Sans","Noto Sans SC",system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
-[lang="zh"]{font-family:"Noto Sans SC","Instrument Sans",sans-serif}
+body{background:var(--paper);color:var(--ink);font-family:"Instrument Sans","PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+[lang="zh"]{font-family:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei","Instrument Sans",sans-serif}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 picture{display:contents}
@@ -77,7 +74,7 @@ picture{display:contents}
 .day small{display:block;font-size:11.5px;color:var(--ink-3)}
 .day b{display:block;font-size:17px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
 .day i{display:block;width:4px;height:4px;border-radius:50%;margin:2px auto 0;background:transparent}
-.day.past,.day.past small{color:rgba(100,117,111,.55)}
+.day.past,.day.past small{color:#64756f}.day.past b{font-weight:400}
 .day.today i{background:var(--teal)}
 .day[aria-selected="true"]{background:var(--forest);color:#fff}
 .day[aria-selected="true"] small{color:#fff}
@@ -93,7 +90,7 @@ picture{display:contents}
 .soon img{height:48px;width:auto;margin-bottom:8px}
 .soon b{font-family:Anton,"Arial Narrow",Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(48px,15vw,72px);line-height:.95;color:var(--forest)}
 .soon b.acts{font-size:clamp(28px,7.5vw,44px);line-height:1.15}
-html.zh .soon b{font-family:"Noto Sans SC",sans-serif;font-weight:700;font-size:clamp(36px,11vw,52px)}
+html.zh .soon b{font-family:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-weight:700;font-size:clamp(36px,11vw,52px)}
 html.zh .soon b.acts{font-size:clamp(24px,7vw,36px)}
 .soon span{font-size:17px;font-weight:600;color:var(--teal-text);margin-top:4px}
 .soon small{font-size:14px;color:var(--ink-3)}
@@ -357,7 +354,7 @@ html.xm .xmas-bar{background:#fff;box-shadow:inset 0 0 0 2px var(--xr)}
   <div id="ny" hidden></div><script>/* Chinese New Year 2027 look: 20 Jan to 21 Feb 2027, 6am KL time, then off by itself. Preview: ?look=cny */(function(){var n=Date.now(),p=/[?&]look=cny\b/.test(location.search),r=document.documentElement,d=document.getElementById("ny"),s;if(!p&&(n<Date.parse("2027-01-20T06:00:00+08:00")||n>=Date.parse("2027-02-21T06:00:00+08:00")))return;if(p){r.classList.remove("xm");r.setAttribute("data-look","cny")}r.classList.add("cny");d.hidden=false;d.style.minHeight=innerWidth<760?(r.classList.contains("zh")?"244px":"272px"):"300px";s=document.createElement("script");s.src="/assets/holiday/cny-2027.js";document.head.appendChild(s)})()</script>
   <div class="wrap">
     <header class="top">
-      <a class="brand" href="./"><img class="mark" src="assets/img/logo-300.webp" width="52" height="38" alt="nana"><picture><source type="image/webp" srcset="assets/img/wordmark-480.webp"><img class="wm" src="assets/img/wordmark-480.png" width="49" height="30" alt="研酒所"></picture></a>
+      <a class="brand" href="./"><img class="mark" src="assets/img/logo-300.webp" width="52" height="38" alt="nana"><picture><source type="image/webp" srcset="assets/img/wordmark-160.webp"><img class="wm" src="assets/img/wordmark-480.png" width="49" height="30" alt="研酒所"></picture></a>
       <div class="top-r"><a class="lang top-ev i-en" href="/events/">Events</a><a class="lang top-ev i-zh" lang="zh" href="/zh/events/">包场</a><button class="lang" id="lang" type="button" lang="zh" aria-label="切换到中文">中文</button><a class="top-book" id="top-book" href="https://wa.me/60128974221?text=Hi%20nana%2C%20I%27d%20like%20to%20book%20for%20tonight.%0A%0AName%20%3A%0ATime%20%3A%0APax%20%3A" target="_blank" rel="noopener"><span class="i-en">Book</span><span class="i-zh" lang="zh">订位</span></a></div>
     </header>
     <div id="hw" hidden></div><script>/* Halloween 2027 look: 16 Oct to 1 Nov 2027, 6am KL time, then off by itself. Preview: ?look=halloween */(function(){var n=Date.now(),p=/[?&]look=halloween\b/.test(location.search),r=document.documentElement,d=document.getElementById("hw"),s;if(!p&&(n<Date.parse("2027-10-16T06:00:00+08:00")||n>=Date.parse("2027-11-01T06:00:00+08:00")))return;if(p){r.classList.remove("xm");r.setAttribute("data-look","halloween")}r.classList.add("hw");d.hidden=false;d.style.minHeight="76px";s=document.createElement("script");s.src="/assets/holiday/halloween-2027.js";document.head.appendChild(s)})()</script>
@@ -439,7 +436,11 @@ html.xm .xmas-bar{background:#fff;box-shadow:inset 0 0 0 2px var(--xr)}
         document.addEventListener("DOMContentLoaded", function () { setBook(lastIso); });
         new MutationObserver(function () { setBook(lastIso); }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
         function show(i) {
-          for (var j = i - 1; j <= i + 1; j++) { var pn = document.getElementById("night-" + j), li = pn && pn.querySelector("img[data-src]"); if (li) { if (li.dataset.srcset) li.srcset = li.dataset.srcset; li.src = li.dataset.src; li.removeAttribute("data-src"); } }
+          // This night's poster first; the nights beside it once it has arrived, so they never share its line.
+          var fill = function (j) { var pn = document.getElementById("night-" + j), li = pn && pn.querySelector("img[data-src]"); if (li) { if (li.dataset.srcset) li.srcset = li.dataset.srcset; li.src = li.dataset.src; li.removeAttribute("data-src"); } };
+          fill(i);
+          var here = document.querySelector("#night-" + i + " a img"), beside = function () { fill(i - 1); fill(i + 1); };
+          if (!here || here.complete) beside(); else { here.addEventListener("load", beside, { once: true }); here.addEventListener("error", beside, { once: true }); }
           if (i === state.sel || !state.nights[i]) return;
           state.sel = i;
           state.tabs.forEach(function (b, j) { b.setAttribute("aria-selected", j === i ? "true" : "false"); b.tabIndex = j === i ? 0 : -1; });
@@ -547,11 +548,11 @@ html.xm .xmas-bar{background:#fff;box-shadow:inset 0 0 0 2px var(--xr)}
               if (n.w && n.h) { img.width = n.w; img.height = n.h; a.style.setProperty("--arn", (n.w / n.h).toFixed(4)); }
               else img.addEventListener("load", function () { if (img.naturalWidth) a.style.setProperty("--arn", (img.naturalWidth / img.naturalHeight).toFixed(4)); });
               if (i === start) img.setAttribute("fetchpriority", "high");
-              img.src = n.posterUrl;
               img.alt = (zh() ? "海报，" + date(n.date) + (n.names ? "：" + n.names : "") : "Poster, " + date(n.date) + (n.names ? ": " + n.names : ""));
               img.decoding = "async";
-              img.loading = Math.abs(i - start) <= 1 ? "eager" : "lazy";
-              if (Math.abs(i - start) > 1) { img.dataset.src = img.src; img.removeAttribute("src"); if (img.srcset) { img.dataset.srcset = img.srcset; img.removeAttribute("srcset"); } img.className = "lazyNight"; }
+              img.loading = i === start ? "eager" : "lazy";
+              img.src = n.posterUrl;
+              if (i !== start) { img.dataset.src = img.src; img.removeAttribute("src"); if (img.srcset) { img.dataset.srcset = img.srcset; img.removeAttribute("srcset"); } img.className = "lazyNight"; }
               a.appendChild(img);
               panel.appendChild(a);
             } else {
@@ -1011,7 +1012,8 @@ html.xm .xmas-bar{background:#fff;box-shadow:inset 0 0 0 2px var(--xr)}
   <script>
   // English or 中文. The choice is remembered on this phone; the Tonight script redraws on "langchange".
   (function(){var b=document.getElementById("lang"),r=document.documentElement;if(!b)return;
-  function set(z){r.classList.toggle("zh",z);r.lang=z?"zh":"en";b.textContent=z?"EN":"中文";b.lang=z?"en":"zh";b.setAttribute("aria-label",z?"Switch to English":"切换到中文");
+  var T=document.title;
+  function set(z){r.classList.toggle("zh",z);r.lang=z?"zh":"en";document.title=z?"梳邦再也酒吧 · 每晚现场乐队 · nana 研酒所":T;b.textContent=z?"EN":"中文";b.lang=z?"en":"zh";b.setAttribute("aria-label",z?"Switch to English":"切换到中文");
   [].forEach.call(document.querySelectorAll("[data-zh-label]"),function(e){if(!e.hasAttribute("data-en-label"))e.setAttribute("data-en-label",e.getAttribute("aria-label")||"");e.setAttribute("aria-label",z?e.getAttribute("data-zh-label"):e.getAttribute("data-en-label"));});}
   set(r.classList.contains("zh"));
   b.addEventListener("click",function(){var z=!r.classList.contains("zh");set(z);try{localStorage.setItem("lang",z?"zh":"en");}catch(e){}try{gtag("event","language",{lang:z?"zh":"en"});}catch(e){}document.dispatchEvent(new Event("langchange"));});

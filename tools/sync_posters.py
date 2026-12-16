@@ -81,7 +81,7 @@ def save_from_image(im, dest_dir, stem):
     keep = set()
     for w in POSTER_SIZES:
         r = im if im.width <= w else im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
-        r.save(dest_dir / f"{stem}-{w}.webp", "WEBP", quality=82, method=6)
+        r.save(dest_dir / f"{stem}-{w}.webp", "WEBP", quality=68, method=6)
         r.save(dest_dir / f"{stem}-{w}.jpg", "JPEG", quality=82, optimize=True, progressive=True)
         keep |= {f"{stem}-{w}.webp", f"{stem}-{w}.jpg"}
     width = min(im.width, 1024)

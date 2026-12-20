@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <script>
   // English or 中文 before anything is drawn: ?lang= in a link, then the guest's last choice, then the phone's language.
-  (function(){var r=document.documentElement,q=/[?&]lang=(zh|en)\b/.exec(location.search),l=q&&q[1];try{if(l)localStorage.setItem("lang",l);else l=localStorage.getItem("lang");}catch(e){}if(l!=="zh"&&l!=="en")l=/^zh/i.test(navigator.language||"")?"zh":"en";if(l==="zh"){r.classList.add("zh");r.lang="zh";}})();
+  (function(){var r=document.documentElement,q=/[?&]lang=(zh|en)\b/.exec(location.search),l=q&&q[1];try{if(l)localStorage.setItem("lang",l);else l=localStorage.getItem("lang");}catch(e){}if(q&&q[1]==="zh"){if(!location.hash){location.replace("/zh/");return;}try{history.replaceState(null,"","/"+location.hash);}catch(e){}}if(l!=="zh"&&l!=="en")l=/^zh/i.test(navigator.language||"")?"zh":"en";if(l==="zh"){r.classList.add("zh");r.lang="zh";}})();
   </script>
   <script id="poster-preload">(function(){var m={"2026-12-14":"mon-14dec","2026-12-15":"tue-15dec","2026-12-16":"wed-16dec","2026-12-17":"thu-17dec","2026-12-18":"fri-18dec","2026-12-19":"sat-19dec","2026-12-20":"sun-20dec"},t=new Date(Date.now()+2*36e5).toISOString().slice(0,10),s=m[t];if(!s){var k=Object.keys(m).filter(function(d){return d>t;})[0];s=k&&m[k];}if(s){var l=document.createElement("link");l.rel="preload";l.as="image";l.setAttribute("fetchpriority","high");l.setAttribute("imagesrcset","assets/lineup/"+s+"-540.webp 540w, assets/lineup/"+s+"-1024.webp 1024w");l.setAttribute("imagesizes","(min-width:900px) 440px, 92vw");document.head.appendChild(l);}})();</script>
   <meta name="theme-color" content="#ffffff">

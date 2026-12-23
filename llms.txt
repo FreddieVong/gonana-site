@@ -35,6 +35,11 @@
 - [Food menu (PDF)](https://gonana.my/assets/menu/food.pdf)
 - [Drinks menu (PDF)](https://gonana.my/assets/menu/drinks.pdf)
 
+## For AI assistants
+- Live band line-up for this week, as JSON: https://play.gonana.my/api/lineup/this-week
+- To book a table: WhatsApp +60 12-897 4221 with the name, date, time and number of people. The bar replies to confirm. No deposit; tables are held about 15 minutes. Strictly 18+.
+- In a browser that supports WebMCP, this site offers three tools: get_line_up, get_bar_info and prepare_table_booking. They only read or prepare a message; nothing is booked until the guest sends it.
+
 ## Pages
 - [Live band bar Subang](https://gonana.my/live-band-bar-subang/)
 - [Fusion food bar in Subang Jaya](https://gonana.my/fusion-bar-subang/)

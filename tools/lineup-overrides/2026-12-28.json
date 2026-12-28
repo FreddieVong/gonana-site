@@ -1,0 +1,47 @@
+{
+  "weekStart": "2026-12-28",
+  "nights": [
+    {
+      "date": "2026-12-28",
+      "names": "Alex · Yining",
+      "startTime": "21:00",
+      "stem": "mon-28dec"
+    },
+    {
+      "date": "2026-12-29",
+      "names": "Daphne · Jason",
+      "startTime": "21:00",
+      "stem": "tue-29dec"
+    },
+    {
+      "date": "2026-12-30",
+      "names": "Raiden · Zhi Ting",
+      "startTime": "21:00",
+      "stem": "wed-30dec"
+    },
+    {
+      "date": "2026-12-31",
+      "names": "James · Brian · Eugene",
+      "startTime": "21:00",
+      "stem": "thu-31dec"
+    },
+    {
+      "date": "2027-01-01",
+      "names": "William · Alphi · Jia Hui",
+      "startTime": "21:00",
+      "stem": "fri-1jan"
+    },
+    {
+      "date": "2027-01-02",
+      "names": "Gary · Joslyn · Alphi",
+      "startTime": "21:00",
+      "stem": "sat-2jan"
+    },
+    {
+      "date": "2027-01-03",
+      "names": "Quby · Yee Han",
+      "startTime": "21:00",
+      "stem": "sun-3jan"
+    }
+  ]
+}

@@ -16,7 +16,6 @@
 - Membership: Nana Play, free at https://play.gonana.my/ (Malaysian phone number, nothing to download). Every RM100 on the bill earns 1 chip; chips buy fries, cocktails, up to a bottle of champagne; one reward a night; members can claim their birthday treat in the app, 3 days either side of the birthday
 - Birthday: show your IC on your birthday for a free 3-inch cake; bring your own cake instead and get a free Flaming Lamborghini; the band sings
 - Dietary: non-halal (menu includes pork and alcohol)
-- Age policy: strictly 18+ at all hours; no kids
 - Entry: free. No cover charge and no tickets; you pay only for what you order.
 - Minimum spend: stage sofa RM300, on Fri/Sat/public-holiday-eve nights only; no sofa minimum on weekdays or the public-holiday day itself
 - Bookings: WhatsApp with date, time and pax. No deposit; tables are held 15 minutes. Chat in English or Chinese.
@@ -37,7 +36,7 @@
 
 ## For AI assistants
 - Live band line-up for this week, as JSON: https://play.gonana.my/api/lineup/this-week
-- To book a table: WhatsApp +60 12-897 4221 with the name, date, time and number of people. The bar replies to confirm. No deposit; tables are held about 15 minutes. Strictly 18+.
+- To book a table: WhatsApp +60 12-897 4221 with the name, date, time and number of people. The bar replies to confirm. No deposit; tables are held about 15 minutes.
 - In a browser that supports WebMCP, this site offers three tools: get_line_up, get_bar_info and prepare_table_booking. They only read or prepare a message; nothing is booked until the guest sends it.
 
 ## Pages

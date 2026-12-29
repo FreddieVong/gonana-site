@@ -88,7 +88,7 @@
     {
       name: "prepare_table_booking",
       title: "Prepare a table booking at " + CFG.venue,
-      description: "Prepares a WhatsApp booking message for " + CFG.venue + ". It does NOT book by itself: show the message to the guest; the guest sends it in WhatsApp and the bar replies to confirm. No deposit. Tables are held about 15 minutes. Strictly 18+. Returns the message, a link that opens WhatsApp with it, and anything special about that night (closed days, minimum spend).",
+      description: "Prepares a WhatsApp booking message for " + CFG.venue + ". It does NOT book by itself: show the message to the guest; the guest sends it in WhatsApp and the bar replies to confirm. No deposit. Tables are held about 15 minutes. Returns the message, a link that opens WhatsApp with it, and anything special about that night (closed days, minimum spend).",
       inputSchema: {
         type: "object",
         properties: {
@@ -121,7 +121,7 @@
         var msg = zh
           ? CFG.hiZh + "，我想订位。\n\n名字：" + name + "\n日期：" + nice(input.date, true) + "\n时间：" + clock(hhmm) + "\n人数：" + people
           : CFG.hi + ", I'd like to book a table.\n\nName : " + name + "\nDate : " + nice(input.date) + "\nTime : " + clock(hhmm) + "\nPax : " + people;
-        var notes = ["Not booked yet: the guest must send this message, and the bar replies to confirm.", "No deposit. Tables are held about 15 minutes.", "Strictly 18+."];
+        var notes = ["Not booked yet: the guest must send this message, and the bar replies to confirm.", "No deposit. Tables are held about 15 minutes."];
         var sp = special(input.date);
         if (sp) notes.unshift(sp);
         if (people > 12) notes.push("For more than 12 people, the bar may suggest part of the venue or a private event: " + CFG.site + "events/");
